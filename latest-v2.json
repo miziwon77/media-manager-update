@@ -18,8 +18,8 @@
     {
       "path": "ui/index.html",
       "url": "releases/2.0.0.0/ui/index.html",
-      "size": 1269750,
-      "sha256": "ed3377b12f8b1914029d95f6c75ecc1bd988eec16557681d072cfafaa361419b"
+      "size": 1269903,
+      "sha256": "c9b3dccdda0e041a3d98942950d465227db4e8c4e176f6a07cb46178b5ab106e"
     },
     {
       "path": "code/app-main.js",
