@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="a">
+<html lang="ko" data-theme="b">
 <head>
 <meta charset="utf-8">
-<script>try{var t=localStorage.getItem("mm-theme");document.documentElement.dataset.theme=/^[abc]$/.test(t)?t:"a";}catch(e){}</script>
+<script>try{var t=localStorage.getItem("mm-theme");document.documentElement.dataset.theme=/^[a-f]$/.test(t)?t:"b";}catch(e){document.documentElement.dataset.theme="b";}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>한눈</title>
 <style>
@@ -2939,10 +2939,10 @@ EL.onDrop(async paths=>{
   let n=0; for(const p of paths){ const st=await EL.stat(p); if(st&&st.isDir){ n++; await addRoot(new DH(p)); } }
   if(!n) saved('폴더(또는 디스크)를 끌어다 놓아 주세요. 파일은 추가되지 않습니다.');
 });
-/* 테마 전환: 화이트(기본) → 블랙 → 리넨 → 핑크 → 블루 → 라벤더 */
-const THEMES=[['a','화이트'],['b','블랙'],['c','리넨'],['d','핑크'],['e','블루'],['f','라벤더']];      // 1.2.2.1 옐로 삭제
+/* 테마 전환: 블랙(기본) → 화이트 → 리넨 → 블루 → 핑크 → 라벤더 */
+const THEMES=[['b','블랙'],['a','화이트'],['c','리넨'],['e','블루'],['d','핑크'],['f','라벤더']];      // 기본 = 블랙, 로고를 누르면 이 순서로 바뀜
 function applyTheme(k){
-  if(!THEMES.some(t=>t[0]===k)) k='a';
+  if(!THEMES.some(t=>t[0]===k)) k='b';
   document.documentElement.dataset.theme=k;
   const b=$('#themeBtn'), n=THEMES.find(t=>t[0]===k)[1];
   b.title='테마: '+n+' (누르면 다음 테마)'; b.setAttribute('aria-label',b.title);
