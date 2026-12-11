@@ -491,6 +491,30 @@ app.whenReady().then(() => {
     const r = await viaCmd();
     return r || await viaPs();
   });
+  // 2.0.0.2 숨김 폴더 목록만 받아서 그것만 뺌 (목록 비교가 어긋나도 폴더가 사라지지 않게 — 안전한 쪽)
+  ipcMain.handle('hiddenDirs', async (_e, p) => {
+    if (process.platform !== 'win32') return null;
+    const cp = require('child_process');
+    const dir = String(p || '');
+    const log = (m) => { try { fs.appendFileSync(path.join(app.getPath('userData'), 'picker.log'), new Date().toISOString() + ' ' + m + '\n'); } catch {} };
+    const viaCmd = () => new Promise((res) => {
+      const cmd = '/d /s /c "chcp 65001>nul & dir /a:dh /b "' + dir.replace(/"/g, '') + '""';
+      let so = '';
+      let c; try { c = cp.spawn('cmd.exe', [cmd], { windowsHide: true, windowsVerbatimArguments: true }); } catch (e) { return res(null); }
+      c.stdout.setEncoding('utf8'); c.stdout.on('data', (d) => { so += d; });
+      const to = setTimeout(() => { try { c.kill(); } catch {} res(null); }, 6000);
+      c.on('error', () => { clearTimeout(to); res(null); });
+      c.on('close', (code) => { clearTimeout(to); const L = so.split(/\r?\n/).map((s) => s.trim()).filter(Boolean); res(code === 0 ? L : (code === 1 ? [] : null)); });
+    });
+    const viaPs = () => new Promise((res) => {
+      const ps = "[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-ChildItem -LiteralPath $env:MM_DIR -Directory -Force -ErrorAction SilentlyContinue | Where-Object { $_.Attributes -band [IO.FileAttributes]::Hidden } | ForEach-Object { $_.Name }";
+      cp.execFile('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', ps], { windowsHide: true, timeout: 8000, encoding: 'utf8', env: { ...process.env, MM_DIR: dir } }, (err, so) => res(err ? null : String(so || '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean)));
+    });
+    let r = await viaCmd(), how = 'cmd';
+    if (r === null) { r = await viaPs(); how = 'ps'; }
+    log('hidden ' + how + ' ' + (r ? 'n=' + r.length + ' [' + r.slice(0, 12).join(', ') + ']' : 'fail') + ' ' + dir);
+    return r;
+  });
   // 1.2.3.0 파일 복사: 고른 원본 파일들을 윈도우 클립보드에 "파일"로 넣음 → 탐색기에서 Ctrl+V 하면 원본이 복사됨
   ipcMain.handle('copyFiles', async (_e, list) => {
     const paths = (Array.isArray(list) ? list : []).map(String).filter((p) => p && fs.existsSync(p));

@@ -1,8 +1,12 @@
 {
-  "version": "2.0.0.2",
+  "version": "2.0.0.0",
   "date": "2026-12-11",
   "notes": [
-    "폴더 추가 창에서 일부 폴더(한글 이름 등)가 안 보이던 문제 수정 — 숨김 폴더만 빼고 모두 표시"
+    "새 이름 한눈(HANNUN) 2.0 — 새 아이콘·설치 경로",
+    "테마 6가지와 화면 디자인 통일",
+    "정보 창(버전 누르기): 의견·오류 보내기, 오류 정보 복사",
+    "끌어서 여러 장 선택, 오른쪽 클릭 복사·삭제",
+    "폴더 추가 창: 숨김 폴더만 빼고 모두 표시"
   ],
   "flags": {
     "quickShare": true,
@@ -12,19 +16,19 @@
   "files": [
     {
       "path": "ui/index.html",
-      "url": "releases/2.0.0.2/ui/index.html",
+      "url": "releases/2.0.0.0/ui/index.html",
       "size": 864181,
-      "sha256": "eef74e94efe3b635ab9e3e8bfa50d60ad86ba51ac7b5f8757e1931930c1702a8"
+      "sha256": "48c1dcd47eb3398eeebcb225ce16e4e985a7700f6a835a96b930776a0949540d"
     },
     {
       "path": "code/app-main.js",
-      "url": "releases/2.0.0.2/code/app-main.js",
+      "url": "releases/2.0.0.0/code/app-main.js",
       "size": 46070,
       "sha256": "7c9a74f6331161b52ee973e8e0a3c855ab3e19ed951084168064349fba5f65da"
     },
     {
       "path": "code/preload.js",
-      "url": "releases/2.0.0.2/code/preload.js",
+      "url": "releases/2.0.0.0/code/preload.js",
       "size": 1557,
       "sha256": "db687cfc7af985942e626b1dbe7898aaee60bd009d2656e4511444d6bd90e0d8"
     }

@@ -1307,9 +1307,9 @@ function pickInApp(){
           if(!rows.length) rows=[{label:'/',p:'/',icon:'layers'}];
         }else{
           const r=await EL.list(p);
-          let vis=null; try{ vis=EL.visibleDirs?await EL.visibleDirs(p):null; }catch{}            // 1.2.2.7 윈도우에서 숨긴 폴더는 빼고 보여 줌
-          const vset=Array.isArray(vis)?new Set(vis.map(x=>x.toLowerCase())):null;
-          rows=(r&&r.dirs||[]).filter(n=>!SKIP.test(n)&&(!vset||vset.has(n.toLowerCase()))).sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}))
+          let hid=null; try{ hid=EL.hiddenDirs?await EL.hiddenDirs(p):null; }catch{}             // 2.0.0.2 윈도우에서 숨긴 폴더만 뺌 (모르면 보여 줌)
+          const hset=Array.isArray(hid)?new Set(hid.map(x=>x.normalize('NFC').toLowerCase())):null;
+          rows=(r&&r.dirs||[]).filter(n=>!SKIP.test(n)&&(!hset||!hset.has(n.normalize('NFC').toLowerCase()))).sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}))
                 .map(n=>({label:n,p:join(p,n),icon:'folder'}));
         }
       }catch(e){ if(my!==seq) return; listEl.innerHTML='<div class="fpMsg">이 폴더는 열 수 없습니다.</div>'; return; }

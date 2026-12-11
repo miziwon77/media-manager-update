@@ -11,6 +11,6 @@ const inv = (ch) => (...a) => ipcRenderer.invoke(ch, ...a);
 contextBridge.exposeInMainWorld('api', {
   pickDirs: inv('pickDirs'), list: inv('list'), stat: inv('stat'), read: inv('read'), write: inv('write'), writeBin: inv('writeBin'),
   trash: inv('trash'), rename: inv('rename'), reveal: inv('reveal'), quickShare: inv('quickShare'), setOrient: inv('setOrient'), updCheck: inv('updCheck'), flags: inv('flags'), updApply: inv('updApply'), open: inv('open'), thumb: inv('thumb'), thumbWarm: inv('thumbWarm'), thumbFocus: inv('thumbFocus'),
-  fsMode: inv('fsMode'), winMin: inv('winMin'), winMax: inv('winMax'), winClose: inv('winClose'), winState: inv('winState'), drives: inv('drives'), visibleDirs: inv('visibleDirs'), copyFiles: inv('copyFiles'), openUrl: inv('openUrl'),
+  fsMode: inv('fsMode'), winMin: inv('winMin'), winMax: inv('winMax'), winClose: inv('winClose'), winState: inv('winState'), drives: inv('drives'), visibleDirs: inv('visibleDirs'), hiddenDirs: inv('hiddenDirs'), copyFiles: inv('copyFiles'), openUrl: inv('openUrl'),
   onDrop: (cb) => { dropCbs.push(cb); }
 });
