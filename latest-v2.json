@@ -1,8 +1,8 @@
 {
-  "version": "2.0.0.1",
+  "version": "2.0.0.2",
   "date": "2026-12-11",
   "notes": [
-    "자동 업데이트 시험 버전 (바뀐 기능 없음)"
+    "폴더 추가 창에서 일부 폴더(한글 이름 등)가 안 보이던 문제 수정 — 숨김 폴더만 빼고 모두 표시"
   ],
   "flags": {
     "quickShare": true,
@@ -12,21 +12,21 @@
   "files": [
     {
       "path": "ui/index.html",
-      "url": "releases/2.0.0.1/ui/index.html",
-      "size": 864138,
-      "sha256": "36805148efe2b1cc7958dfd9f441d40aa2e36726323f00d01e647d00250486ba"
+      "url": "releases/2.0.0.2/ui/index.html",
+      "size": 864181,
+      "sha256": "eef74e94efe3b635ab9e3e8bfa50d60ad86ba51ac7b5f8757e1931930c1702a8"
     },
     {
       "path": "code/app-main.js",
-      "url": "releases/2.0.0.1/code/app-main.js",
-      "size": 44073,
-      "sha256": "0c674b0d44414cfe37caaf6d6ed4c6bdc429eb037ff72fcfc95eca57af4c2f49"
+      "url": "releases/2.0.0.2/code/app-main.js",
+      "size": 46070,
+      "sha256": "7c9a74f6331161b52ee973e8e0a3c855ab3e19ed951084168064349fba5f65da"
     },
     {
       "path": "code/preload.js",
-      "url": "releases/2.0.0.1/code/preload.js",
-      "size": 1526,
-      "sha256": "18480ade8040146fa16207450c8a4e9c77687386cfb0ffa387bb93359853d3aa"
+      "url": "releases/2.0.0.2/code/preload.js",
+      "size": 1557,
+      "sha256": "db687cfc7af985942e626b1dbe7898aaee60bd009d2656e4511444d6bd90e0d8"
     }
   ]
 }
