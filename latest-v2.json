@@ -3,6 +3,7 @@
   "date": "2026-12-11",
   "notes": [
     "새 이름 한눈(HANNUN) 2.0 — 새 아이콘·설치 경로",
+    "처음 설치하면 '한눈 이야기'를 보여 줌 (버전 정보에서 다시 보기)",
     "테마 6가지(기본 블랙)와 화면 디자인 통일",
     "정보 창(버전 누르기): 의견·오류 보내기, 오류 정보 복사",
     "끌어서 여러 장 선택, 오른쪽 클릭 복사·삭제",
@@ -17,8 +18,8 @@
     {
       "path": "ui/index.html",
       "url": "releases/2.0.0.0/ui/index.html",
-      "size": 864260,
-      "sha256": "141ea1b4d3a0effbc9c6aa6f8be16ef41d66c0bb68b3bbdebece61ec296c02cf"
+      "size": 1269750,
+      "sha256": "ed3377b12f8b1914029d95f6c75ecc1bd988eec16557681d072cfafaa361419b"
     },
     {
       "path": "code/app-main.js",
