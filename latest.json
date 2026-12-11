@@ -1,27 +1,37 @@
 {
-  "version": "1.2.0.0",
+  "version": "1.2.1.2",
   "date": "2026-12-11",
   "notes": [
-    "버전 표시를 1.2.0.0으로 변경 (자동 업데이트 시험)"
+    "Quick Share 바로 보내기 (재생 화면·썸네일 우클릭, 여러 파일)",
+    "썸네일 우클릭 메뉴: 퀵쉐어로 보내기 · 해당 파일 폴더 열기",
+    "전체화면에서 Quick Share·탐색기를 열 때 작업표시줄 숨김",
+    "재생 화면 통일: 사진·영상 항상 화면 가득, 얇은 반투명 바가 1초 뒤 사라짐",
+    "슬라이드쇼 부드러운 전환 · X/Esc는 슬라이드쇼만 멈춤",
+    "재생 화면에 최소화·최대화 버튼, 두 번 클릭 방지"
   ],
+  "flags": {
+    "quickShare": true,
+    "hideTaskbar": true,
+    "rotateSave": true
+  },
   "files": [
     {
       "path": "ui/index.html",
-      "url": "releases/1.2.0.0/ui/index.html",
-      "size": 221647,
-      "sha256": "2f56a27c6a8ce5ddbc7ff04d881789c54d09aec23eaef263945e9d4c295041d3"
+      "url": "releases/1.2.1.2/ui/index.html",
+      "size": 232170,
+      "sha256": "0c85014e46a5a6a0eb1756eca39598aae7c323fc3b4b786d909554e68e0af848"
     },
     {
       "path": "code/app-main.js",
-      "url": "releases/1.2.0.0/code/app-main.js",
-      "size": 30595,
-      "sha256": "7f75062d1062c3b6ffc99335dc83a98386992f31b4266d0a6e403d1361ba27f8"
+      "url": "releases/1.2.1.2/code/app-main.js",
+      "size": 39531,
+      "sha256": "42bab4c4ea372fcdad5fe361ebdeef15bc2d7b64daee857c0a71686d6b198fd3"
     },
     {
       "path": "code/preload.js",
-      "url": "releases/1.2.0.0/code/preload.js",
-      "size": 1395,
-      "sha256": "a093504af73c15690f9d9f8fbea596918ced886c638d02e2cdc00b73def16234"
+      "url": "releases/1.2.1.2/code/preload.js",
+      "size": 1416,
+      "sha256": "f7fd5f786f1f98ba607fd2e2851c5f6ee43371e4f21fc702b90693ad54b7bc3f"
     }
   ]
 }
