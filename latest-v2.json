@@ -1,11 +1,8 @@
 {
-  "version": "2.0.0.0",
+  "version": "2.0.0.1",
   "date": "2026-12-11",
   "notes": [
-    "새 이름 한눈(HANNUN) 2.0 — 새 아이콘·설치 경로",
-    "테마 6가지와 화면 디자인 통일",
-    "정보 창(버전 누르기): 의견·오류 보내기, 오류 정보 복사",
-    "끌어서 여러 장 선택, 오른쪽 클릭 복사·삭제"
+    "자동 업데이트 시험 버전 (바뀐 기능 없음)"
   ],
   "flags": {
     "quickShare": true,
@@ -15,19 +12,19 @@
   "files": [
     {
       "path": "ui/index.html",
-      "url": "releases/2.0.0.0/ui/index.html",
+      "url": "releases/2.0.0.1/ui/index.html",
       "size": 864138,
-      "sha256": "ffc5c6455fc22c0a90077774a4b34306baaf7defec061176f029b1115a381adb"
+      "sha256": "36805148efe2b1cc7958dfd9f441d40aa2e36726323f00d01e647d00250486ba"
     },
     {
       "path": "code/app-main.js",
-      "url": "releases/2.0.0.0/code/app-main.js",
+      "url": "releases/2.0.0.1/code/app-main.js",
       "size": 44073,
       "sha256": "0c674b0d44414cfe37caaf6d6ed4c6bdc429eb037ff72fcfc95eca57af4c2f49"
     },
     {
       "path": "code/preload.js",
-      "url": "releases/2.0.0.0/code/preload.js",
+      "url": "releases/2.0.0.1/code/preload.js",
       "size": 1526,
       "sha256": "18480ade8040146fa16207450c8a4e9c77687386cfb0ffa387bb93359853d3aa"
     }
