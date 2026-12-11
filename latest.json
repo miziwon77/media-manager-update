@@ -1,0 +1,28 @@
+{
+  "version": "1.1.1.2",
+  "date": "2026-12-11",
+  "notes": [
+    "자동 업데이트 기능 추가: 새 버전이 있으면 실행할 때 알려 주고 버튼 한 번으로 업데이트",
+    "버전 표시를 누르면 새 버전을 직접 확인"
+  ],
+  "files": [
+    {
+      "path": "ui/index.html",
+      "url": "releases/1.1.1.2/ui/index.html",
+      "size": 221647,
+      "sha256": "d585862b982fb59e1cc4155351ca984bc6c58d76a41c16182bc383071426af02"
+    },
+    {
+      "path": "code/app-main.js",
+      "url": "releases/1.1.1.2/code/app-main.js",
+      "size": 30595,
+      "sha256": "7f75062d1062c3b6ffc99335dc83a98386992f31b4266d0a6e403d1361ba27f8"
+    },
+    {
+      "path": "code/preload.js",
+      "url": "releases/1.1.1.2/code/preload.js",
+      "size": 1395,
+      "sha256": "a093504af73c15690f9d9f8fbea596918ced886c638d02e2cdc00b73def16234"
+    }
+  ]
+}
