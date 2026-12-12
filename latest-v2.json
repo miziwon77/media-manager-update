@@ -1,37 +1,38 @@
 {
-  "version": "2.0.0.0",
-  "date": "2026-12-11",
+  "version": "2.0.0.4",
+  "date": "2026-12-12",
   "notes": [
-    "새 이름 한눈(HANNUN) 2.0 — 새 아이콘·설치 경로",
-    "처음 설치하면 '한눈 이야기'를 보여 줌 (버전 정보에서 다시 보기)",
-    "테마 6가지(기본 블랙)와 화면 디자인 통일",
-    "정보 창(버전 누르기): 의견·오류 보내기, 오류 정보 복사",
-    "끌어서 여러 장 선택, 오른쪽 클릭 복사·삭제",
-    "폴더 추가 창: 숨김 폴더만 빼고 모두 표시"
+    "동영상이 끝나면 키보드 ←/→로 이전·다음 파일로 넘어감",
+    "미리보기가 안 나오는 썸네일은 자동으로 다시 만듦",
+    "폴더 안 파일이 추가·삭제·이름 변경되면 화면에 자동 반영",
+    "없어진 파일을 열면 안내 후 그 폴더를 다시 읽음",
+    "재생할 수 없는 영상 안내가 떠도 이전·다음 버튼이 눌림",
+    "폴더 추가 창 안내 문구 개선"
   ],
   "flags": {
     "quickShare": true,
     "hideTaskbar": true,
-    "rotateSave": true
+    "rotateSave": true,
+    "watch": true
   },
   "files": [
     {
       "path": "ui/index.html",
-      "url": "releases/2.0.0.0/ui/index.html",
-      "size": 1269903,
-      "sha256": "c9b3dccdda0e041a3d98942950d465227db4e8c4e176f6a07cb46178b5ab106e"
+      "url": "releases/2.0.0.4/ui/index.html",
+      "size": 1277523,
+      "sha256": "54a8e324087735d5581e7c153391925b62146cdf3cb2b87c675bf842c4719fe0"
     },
     {
       "path": "code/app-main.js",
-      "url": "releases/2.0.0.0/code/app-main.js",
-      "size": 46070,
-      "sha256": "7c9a74f6331161b52ee973e8e0a3c855ab3e19ed951084168064349fba5f65da"
+      "url": "releases/2.0.0.4/code/app-main.js",
+      "size": 47777,
+      "sha256": "a2cc1093285cba3635f9ad068ee00eec37f19416e860b11f796671f9da3961e4"
     },
     {
       "path": "code/preload.js",
-      "url": "releases/2.0.0.0/code/preload.js",
-      "size": 1557,
-      "sha256": "db687cfc7af985942e626b1dbe7898aaee60bd009d2656e4511444d6bd90e0d8"
+      "url": "releases/2.0.0.4/code/preload.js",
+      "size": 1654,
+      "sha256": "179cbdf082f81ff6fdd1fb3373d4c7d5063641c874a3cb3bd7733d4d5a8342cf"
     }
   ]
 }
