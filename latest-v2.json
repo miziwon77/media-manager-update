@@ -1,11 +1,11 @@
 {
-  "version": "2.0.5.6",
+  "version": "2.0.5.7",
   "date": "2026-12-12",
   "notes": [
+    "이어서 재생 중 재생할 수 없는 영상이 나오면 안내를 3초 보여준 뒤 다음 영상으로 넘어감",
     "사진을 넘길 때 두 사진이 제자리에서 자연스럽게 섞이며 바뀜 (검게 깜빡이지 않음)",
     "슬라이드쇼 전환을 더 천천히(1.8초), 위쪽 시간 막대 없앰",
     "창 최대화를 윈도우 기본 방식으로 바꿔 화면 전환이 훨씬 부드러워짐 (재생화면에서만 작업표시줄까지 덮음)",
-    "사진·동영상 재생화면 아래 막대 정리, 영상 왼쪽/오른쪽 더블클릭으로 10초 이동",
     "시작할 때와 창 크기 조절 때 흰 화면·흰 줄이 보이던 문제 수정"
   ],
   "flags": {
@@ -17,19 +17,19 @@
   "files": [
     {
       "path": "ui/index.html",
-      "url": "releases/2.0.5.6/ui/index.html",
-      "size": 1296592,
-      "sha256": "f8b8092389baa63b93923ec969715626b8fdb525591429e45f00be7b14657d0c"
+      "url": "releases/2.0.5.7/ui/index.html",
+      "size": 1297436,
+      "sha256": "a9e6f56e4d6376fb47528b1860a9fa2e6d85db8342e0f56c744dfeaf4bb41d70"
     },
     {
       "path": "code/app-main.js",
-      "url": "releases/2.0.5.6/code/app-main.js",
+      "url": "releases/2.0.5.7/code/app-main.js",
       "size": 54206,
       "sha256": "e0d9d009f00b96db54f3b2bf646fc31b96fcc7deacc290a6d8578d53e8aa25e7"
     },
     {
       "path": "code/preload.js",
-      "url": "releases/2.0.5.6/code/preload.js",
+      "url": "releases/2.0.5.7/code/preload.js",
       "size": 1725,
       "sha256": "92e1a7d792f6b4794065caf26f3e2b7d9e3c46ec1b287bdadfdd4a6c8bb4d6eb"
     }
