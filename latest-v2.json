@@ -1,13 +1,12 @@
 {
-  "version": "2.0.0.4",
+  "version": "2.0.5.2",
   "date": "2026-12-12",
   "notes": [
-    "동영상이 끝나면 키보드 ←/→로 이전·다음 파일로 넘어감",
-    "미리보기가 안 나오는 썸네일은 자동으로 다시 만듦",
-    "폴더 안 파일이 추가·삭제·이름 변경되면 화면에 자동 반영",
-    "없어진 파일을 열면 안내 후 그 폴더를 다시 읽음",
-    "재생할 수 없는 영상 안내가 떠도 이전·다음 버튼이 눌림",
-    "폴더 추가 창 안내 문구 개선"
+    "창 최대화를 윈도우 기본 방식으로 바꿔 화면 전환이 훨씬 부드러워짐 (재생화면에서만 작업표시줄까지 덮음)",
+    "사진 재생화면에 아래 막대(회전·맞춤) 추가, 동영상 막대 정리(10s 이동·이어서 재생·진행 막대)",
+    "영상 왼쪽/오른쪽 더블클릭으로 10초 이동 · 엔터로 최대화/이전 크기",
+    "시작할 때와 창 크기 조절 때 흰 화면·흰 줄이 보이던 문제 수정",
+    "블랙 테마 체크 표시 색, 버튼 설명을 짧게 정리"
   ],
   "flags": {
     "quickShare": true,
@@ -18,21 +17,21 @@
   "files": [
     {
       "path": "ui/index.html",
-      "url": "releases/2.0.0.4/ui/index.html",
-      "size": 1277523,
-      "sha256": "54a8e324087735d5581e7c153391925b62146cdf3cb2b87c675bf842c4719fe0"
+      "url": "releases/2.0.5.2/ui/index.html",
+      "size": 1295293,
+      "sha256": "f563c24a9a19aa98aa8ff55fb47a2d7ffb041be04013606f4b47f1d1fd9b5ecb"
     },
     {
       "path": "code/app-main.js",
-      "url": "releases/2.0.0.4/code/app-main.js",
-      "size": 47777,
-      "sha256": "a2cc1093285cba3635f9ad068ee00eec37f19416e860b11f796671f9da3961e4"
+      "url": "releases/2.0.5.2/code/app-main.js",
+      "size": 54206,
+      "sha256": "e0d9d009f00b96db54f3b2bf646fc31b96fcc7deacc290a6d8578d53e8aa25e7"
     },
     {
       "path": "code/preload.js",
-      "url": "releases/2.0.0.4/code/preload.js",
-      "size": 1654,
-      "sha256": "179cbdf082f81ff6fdd1fb3373d4c7d5063641c874a3cb3bd7733d4d5a8342cf"
+      "url": "releases/2.0.5.2/code/preload.js",
+      "size": 1725,
+      "sha256": "92e1a7d792f6b4794065caf26f3e2b7d9e3c46ec1b287bdadfdd4a6c8bb4d6eb"
     }
   ]
 }
