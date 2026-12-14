@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0.3",
+  "versionCode": 3,
+  "date": "2026-12-14",
+  "notes": [
+    "자동 업데이트: 새 버전이 나오면 알림 → 눌러서 바로 설치",
+    "고정 서명 키 적용 (이 버전부터 지우지 않고 덮어 설치)"
+  ],
+  "url": "https://raw.githubusercontent.com/miziwon77/media-manager-update/main/download/android/Hannun-Android-2.0.0.3.apk",
+  "size": 3953284,
+  "sha256": "439abd7eaf1b6e3c71eee0f5c14a5161aae3ceb8b615c892a0dae3ce476ff944",
+  "history": [
+    {
+      "version": "2.0.0.3",
+      "date": "2026-12-14",
+      "notes": [
+        "자동 업데이트: 새 버전이 나오면 알림 → 눌러서 바로 설치",
+        "고정 서명 키 적용 (이 버전부터 지우지 않고 덮어 설치)"
+      ]
+    }
+  ]
+}
