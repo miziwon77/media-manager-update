@@ -4,6 +4,9 @@ import sys, json, hashlib, os, datetime
 ver, code, apk = sys.argv[1], int(sys.argv[2]), sys.argv[3]
 b = open(apk, 'rb').read()
 notes = [l.strip() for l in open('NOTES', encoding='utf-8').read().splitlines() if l.strip()] if os.path.exists('NOTES') else []
+if not notes:      # 안드로이드 전용 바뀐 점이 없으면 PC판 배포 노트를 그대로
+    try: notes = json.load(open('../latest-v2.json', encoding='utf-8')).get('notes') or []
+    except Exception: notes = []
 out = '../latest-android.json'
 hist = []
 try:

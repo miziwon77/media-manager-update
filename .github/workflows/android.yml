@@ -2,7 +2,7 @@ name: android-apk
 on:
   push:
     branches: [main]
-    paths: ['hannun-android/**', '.github/workflows/android.yml']
+    paths: ['hannun-android/**', '.github/workflows/android.yml', 'latest-v2.json']
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,6 +19,8 @@ jobs:
         with: { node-version: 22 }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
+      - name: Build www from the latest PC release (latest-v2.json)
+        run: python3 tools/build_www.py
       - name: Install Capacitor
         run: npm install --no-audit --no-fund
       - name: Create Android project
@@ -44,7 +46,7 @@ jobs:
           fi
       - name: Publish APK (+ update info when release-signed)
         run: |
-          V=$(cat VERSION)
+          V=$(cat .version)
           mkdir -p ../download/android
           cp "$RUNNER_TEMP/out.apk" ../download/Hannun-Android.apk
           if [ "$SIGNED" = "1" ]; then

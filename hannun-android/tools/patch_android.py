@@ -32,7 +32,7 @@ bg = f'{A}/app/build.gradle'
 b = open(bg, encoding='utf-8').read()
 run = os.environ.get('GITHUB_RUN_NUMBER', '1')
 b = re.sub(r'versionCode\s+\d+', 'versionCode ' + run, b)
-b = re.sub(r'versionName\s+"[^"]*"', 'versionName "' + open('VERSION').read().strip() + '"', b)
+b = re.sub(r'versionName\s+"[^"]*"', 'versionName "' + open('.version').read().strip() + '"', b)
 open(bg, 'w', encoding='utf-8').write(b)
 print('patched', run)
 # 6) 업데이트 APK를 설치 화면에 넘길 때 cache/upd 폴더를 FileProvider로 열어 둠
