@@ -1,0 +1,7 @@
+name: probe
+on: { push: { branches: [ci-probe] } }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: java -version && echo ANDROID_HOME=$ANDROID_HOME && ls $ANDROID_HOME/build-tools | tail -3 && node -v
