@@ -14,6 +14,10 @@ try:
     hist = old.get('history') or []
 except Exception:
     pass
+# 지난번 안드로이드 노트를 그대로 둔 채 PC판 배포로 다시 빌드된 경우 → 옛 노트 대신 PC판 노트
+if hist and notes and hist[0].get('notes') == notes and hist[0].get('version') != ver:
+    try: notes = json.load(open('../latest-v2.json', encoding='utf-8')).get('notes') or []
+    except Exception: pass
 date = datetime.date.today().isoformat()
 hist = [{'version': ver, 'date': date, 'notes': notes}] + [h for h in hist if h.get('version') != ver]
 m = {
