@@ -11,6 +11,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: hannun-android } }
+    env:
+      KEY_PASS: ${{ secrets.HANNUN_KEY_PASS }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,15 +25,35 @@ jobs:
         run: npx cap add android && npx cap sync android
       - name: Patch (permissions, icons, plugin, version)
         run: python3 tools/patch_android.py
-      - name: Build debug APK
+      - name: Build APK (release key if HANNUN_KEY_PASS secret is set, else debug)
         working-directory: hannun-android/android
-        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon -q
-      - name: Publish APK to download/
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk ../download/Hannun-Android.apk
+          chmod +x gradlew
+          if [ -n "$KEY_PASS" ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in ../signing/hannun.jks.enc -out "$RUNNER_TEMP/hannun.jks" -pass env:KEY_PASS
+            ./gradlew assembleRelease --no-daemon -q \
+              -Pandroid.injected.signing.store.file="$RUNNER_TEMP/hannun.jks" \
+              -Pandroid.injected.signing.store.password="$KEY_PASS" \
+              -Pandroid.injected.signing.key.alias=hannun \
+              -Pandroid.injected.signing.key.password="$KEY_PASS"
+            cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/out.apk"
+            echo "SIGNED=1" >> "$GITHUB_ENV"
+          else
+            ./gradlew assembleDebug --no-daemon -q
+            cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/out.apk"
+          fi
+      - name: Publish APK (+ update info when release-signed)
+        run: |
+          V=$(cat VERSION)
+          mkdir -p ../download/android
+          cp "$RUNNER_TEMP/out.apk" ../download/Hannun-Android.apk
+          if [ "$SIGNED" = "1" ]; then
+            cp "$RUNNER_TEMP/out.apk" "../download/android/Hannun-Android-$V.apk"
+            python3 tools/write_manifest.py "$V" "$GITHUB_RUN_NUMBER" "../download/android/Hannun-Android-$V.apk"
+          fi
           cd ..
           git config user.name "hannun-bot"
           git config user.email "hannun-bot@users.noreply.github.com"
-          git add download/Hannun-Android.apk
-          git commit -m "Android APK $(cat hannun-android/VERSION) (build ${GITHUB_RUN_NUMBER})" || exit 0
+          git add download latest-android.json 2>/dev/null || git add download
+          git commit -m "Android APK $V (build ${GITHUB_RUN_NUMBER}${SIGNED:+, signed})" || exit 0
           git pull --rebase -q && git push -q

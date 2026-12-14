@@ -96,6 +96,8 @@
       if (typeof roots !== 'undefined' && !roots.some((r) => r.handle && r.handle.path === ROOT) && dropCb) dropCb([ROOT]);
     }, 400);
     gestures();
+    setTimeout(() => checkUpdate(false), 5000);
+    { const v = $('#ver'); if (v) v.addEventListener('click', (e) => { e.stopImmediatePropagation(); checkUpdate(true); }, true); }
   });
   document.addEventListener('resume', () => { /* 다른 앱에서 사진을 찍고 돌아오면 목록 새로 읽기 */
     ready = load(); ready.then(() => { try { const r = roots.find((x) => x.handle && x.handle.path === ROOT); if (r) scanRoot(r); } catch {} }).catch(() => {});
@@ -109,6 +111,34 @@
     if (typeof sel !== 'undefined' && sel.size) { try { sel.clear(); render(); } catch {} return; }
     try { App.minimizeApp ? App.minimizeApp() : App.exitApp(); } catch {}
   });
+
+  /* 자동 업데이트: 서버(latest-android.json)의 빌드 번호가 이 앱보다 크면 아래쪽 알림 → [업데이트] 누르면 받아서 확인값 검사 후 설치 화면 */
+  const UPD = 'https://raw.githubusercontent.com/miziwon77/media-manager-update/main/latest-android.json';
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let updBusy = false;
+  async function checkUpdate(manual) {
+    if (updBusy) return;
+    let cur = 0; try { const i = App && App.getInfo ? await App.getInfo() : null; cur = +(i && i.build) || 0; } catch {}
+    let m = null; try { const r = await fetch(UPD + '?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) m = await r.json(); } catch {}
+    if (!m || !m.url || !(+m.versionCode > cur)) { if (manual && typeof saved === 'function') saved(m ? '지금 최신 버전을 쓰고 있습니다.' : '업데이트 서버에 연결하지 못했습니다.'); return; }
+    let box = $('#aUpd'); if (!box) { box = document.createElement('div'); box.id = 'aUpd'; box.setAttribute('role', 'dialog'); document.body.appendChild(box); }
+    box.innerHTML = '<b>새 버전 ' + esc(m.version) + '이 있습니다</b>' + (m.notes && m.notes.length ? '<ul>' + m.notes.slice(0, 6).map((n) => '<li>' + esc(n) + '</li>').join('') + '</ul>' : '')
+      + '<p class="aMsg" hidden></p><div class="aBtn"><button type="button" data-a="later">나중에</button><button type="button" class="pri" data-a="go">업데이트</button></div>';
+    box.classList.add('open');
+    const msg = box.querySelector('.aMsg'), go = box.querySelector('[data-a=go]');
+    box.querySelector('[data-a=later]').onclick = () => box.classList.remove('open');
+    go.onclick = async () => {
+      if (go.dataset.mode === 'set') { try { await P.openInstallSettings(); } catch {} go.dataset.mode = ''; go.textContent = '업데이트'; msg.hidden = true; return; }
+      let ok = true; try { ok = (await P.canInstall()).ok; } catch {}
+      if (!ok) { msg.hidden = false; msg.textContent = '휴대폰 설정에서 이 앱의 "앱 설치 허용"을 켠 뒤 돌아와 다시 눌러 주세요.'; go.textContent = '설정 열기'; go.dataset.mode = 'set'; return; }
+      updBusy = true; go.disabled = true; go.textContent = '받는 중…'; msg.hidden = true;
+      let lis = null; try { lis = await P.addListener('updProgress', (e) => { if (e.total > 0) go.textContent = '받는 중 ' + Math.round(e.got * 100 / e.total) + '%'; }); } catch {}
+      try { await P.installUpdate({ url: m.url, sha256: m.sha256 || '' }); go.textContent = '설치 화면을 열었습니다'; }
+      catch (err) { msg.hidden = false; msg.textContent = '업데이트하지 못했습니다: ' + ((err && err.message) || err); go.disabled = false; go.textContent = '다시 시도'; }
+      try { lis && lis.remove && lis.remove(); } catch {}
+      updBusy = false;
+    };
+  }
 
   /* 터치: 재생화면 — 두 손가락 확대, 확대 안 했을 때 옆으로 밀어 이전·다음 / 썸네일 화면 — 두 손가락으로 크기 */
   function gestures() {

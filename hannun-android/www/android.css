@@ -67,3 +67,14 @@ html.android #drawerBtn{display:none}
   html.android #q{flex:0 0 38px!important;width:38px!important;min-width:38px!important;cursor:pointer}
   html.android #q:focus,html.android #q.has{position:fixed;left:10px;right:10px;top:8px;width:auto!important;z-index:40;flex:none!important;height:36px}
 }
+
+/* 자동 업데이트 알림 (아래쪽 가운데) */
+#aUpd{display:none;position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:420px;margin:0 auto;z-index:50;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:14px}
+#aUpd.open{display:block}
+#aUpd b{color:var(--acc)}
+#aUpd ul{margin:6px 0 0;padding-left:18px;color:var(--mute);font-size:13px}
+#aUpd .aMsg{margin:8px 0 0;color:var(--mute);font-size:13px}
+#aUpd .aBtn{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+#aUpd button{height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--shade);color:var(--ink);font-size:14px}
+#aUpd button.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+#aUpd button:disabled{opacity:.7}

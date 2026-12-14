@@ -7,7 +7,8 @@ s = open(mf, encoding='utf-8').read()
 perms = ['<uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />',
          '<uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />',
          '<uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />',
-         '<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />']
+         '<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />',
+         '<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />']
 add = '\n    '.join(p for p in perms if p.split('"')[1] not in s)
 if add: s = s.replace('</manifest>', '    ' + add + '\n</manifest>')
 open(mf, 'w', encoding='utf-8').write(s)
@@ -34,3 +35,16 @@ b = re.sub(r'versionCode\s+\d+', 'versionCode ' + run, b)
 b = re.sub(r'versionName\s+"[^"]*"', 'versionName "' + open('VERSION').read().strip() + '"', b)
 open(bg, 'w', encoding='utf-8').write(b)
 print('patched', run)
+# 6) 업데이트 APK를 설치 화면에 넘길 때 cache/upd 폴더를 FileProvider로 열어 둠
+fp = f'{A}/app/src/main/res/xml/file_paths.xml'
+x = open(fp, encoding='utf-8').read() if os.path.exists(fp) else '<?xml version="1.0" encoding="utf-8"?>\n<paths xmlns:android="http://schemas.android.com/apk/res/android">\n</paths>\n'
+if 'hannun_upd' not in x:
+    x = x.replace('</paths>', '    <cache-path name="hannun_upd" path="upd/" />\n</paths>')
+    os.makedirs(os.path.dirname(fp), exist_ok=True); open(fp, 'w', encoding='utf-8').write(x)
+mf2 = open(mf, encoding='utf-8').read()
+if 'androidx.core.content.FileProvider' not in mf2:
+    mf2 = mf2.replace('</application>', '''    <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.fileprovider" android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
+        </provider>
+    </application>''')
+    open(mf, 'w', encoding='utf-8').write(mf2)
