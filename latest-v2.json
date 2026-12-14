@@ -1,12 +1,12 @@
 {
-  "version": "2.0.5.9",
+  "version": "2.0.6.0",
   "date": "2026-12-14",
   "notes": [
+    "노트북 터치패드 핀치(또는 Ctrl+휠)로 썸네일 크기 조절",
+    "사진 재생화면에서 핀치로 손가락 위치를 중심으로 확대·축소",
     "추가한 폴더의 이름을 바꿔도 다음에 켤 때 새 이름으로 자동 연결 (설정 유지)",
     "찾을 수 없는 폴더는 목록에서 지우지 않고 '다시 연결' · '빼기'로 고를 수 있게 함",
-    "바탕화면·시작 메뉴 바로가기 이름을 'HANNUN 2.0'으로 바꿈",
-    "이어서 재생 중 재생할 수 없는 영상이 나오면 안내를 3초 보여준 뒤 다음 영상으로 넘어감",
-    "사진을 넘길 때 두 사진이 제자리에서 자연스럽게 섞이며 바뀜"
+    "바탕화면·시작 메뉴 바로가기 이름을 'HANNUN 2.0'으로 바꿈"
   ],
   "flags": {
     "quickShare": true,
@@ -18,19 +18,19 @@
   "files": [
     {
       "path": "ui/index.html",
-      "url": "releases/2.0.5.9/ui/index.html",
-      "size": 1300178,
-      "sha256": "72ba80a6ec1ed7faf50559ce81532f8fd51fc56241b44a8803506438eeb805c1"
+      "url": "releases/2.0.6.0/ui/index.html",
+      "size": 1301167,
+      "sha256": "a8dabeefb5635b4cbe3688343bbee539f2adbe0a94c47932bebb3d025a456796"
     },
     {
       "path": "code/app-main.js",
-      "url": "releases/2.0.5.9/code/app-main.js",
+      "url": "releases/2.0.6.0/code/app-main.js",
       "size": 56514,
       "sha256": "24d1fa86bc429cf2dab204535e831c950ec6f4f21dbb33203381d31756d2858b"
     },
     {
       "path": "code/preload.js",
-      "url": "releases/2.0.5.9/code/preload.js",
+      "url": "releases/2.0.6.0/code/preload.js",
       "size": 1779,
       "sha256": "58c0a5344dbc72b5998ff017a6de9199ddd145cdd6f9a311e3ff0257e56df6aa"
     }
