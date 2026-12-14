@@ -1,15 +1,23 @@
 {
-  "version": "2.0.0.3",
-  "versionCode": 3,
+  "version": "2.0.6.3",
+  "versionCode": 4,
   "date": "2026-12-14",
   "notes": [
-    "자동 업데이트: 새 버전이 나오면 알림 → 눌러서 바로 설치",
-    "고정 서명 키 적용 (이 버전부터 지우지 않고 덮어 설치)"
+    "PC판 한눈과 버전 번호를 맞춤 (2.0.6.3)",
+    "앞으로 PC판 업데이트가 나오면 안드로이드도 같은 화면으로 함께 업데이트"
   ],
-  "url": "https://raw.githubusercontent.com/miziwon77/media-manager-update/main/download/android/Hannun-Android-2.0.0.3.apk",
-  "size": 3953284,
-  "sha256": "439abd7eaf1b6e3c71eee0f5c14a5161aae3ceb8b615c892a0dae3ce476ff944",
+  "url": "https://raw.githubusercontent.com/miziwon77/media-manager-update/main/download/android/Hannun-Android-2.0.6.3.apk",
+  "size": 3953273,
+  "sha256": "f5078a846f736584f270c04b780cf65147683dd2a39538e8e5fcf2e578248936",
   "history": [
+    {
+      "version": "2.0.6.3",
+      "date": "2026-12-14",
+      "notes": [
+        "PC판 한눈과 버전 번호를 맞춤 (2.0.6.3)",
+        "앞으로 PC판 업데이트가 나오면 안드로이드도 같은 화면으로 함께 업데이트"
+      ]
+    },
     {
       "version": "2.0.0.3",
       "date": "2026-12-14",
