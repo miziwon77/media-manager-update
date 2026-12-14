@@ -1,12 +1,12 @@
 {
-  "version": "2.0.5.8",
+  "version": "2.0.5.9",
   "date": "2026-12-14",
   "notes": [
+    "추가한 폴더의 이름을 바꿔도 다음에 켤 때 새 이름으로 자동 연결 (설정 유지)",
+    "찾을 수 없는 폴더는 목록에서 지우지 않고 '다시 연결' · '빼기'로 고를 수 있게 함",
     "바탕화면·시작 메뉴 바로가기 이름을 'HANNUN 2.0'으로 바꿈",
     "이어서 재생 중 재생할 수 없는 영상이 나오면 안내를 3초 보여준 뒤 다음 영상으로 넘어감",
-    "사진을 넘길 때 두 사진이 제자리에서 자연스럽게 섞이며 바뀜 (검게 깜빡이지 않음)",
-    "슬라이드쇼 전환을 더 천천히(1.8초), 위쪽 시간 막대 없앰",
-    "창 최대화를 윈도우 기본 방식으로 바꿔 화면 전환이 훨씬 부드러워짐"
+    "사진을 넘길 때 두 사진이 제자리에서 자연스럽게 섞이며 바뀜"
   ],
   "flags": {
     "quickShare": true,
@@ -18,21 +18,21 @@
   "files": [
     {
       "path": "ui/index.html",
-      "url": "releases/2.0.5.8/ui/index.html",
-      "size": 1297436,
-      "sha256": "004f73a6ecd3ad857a9f527ba34da9697c5e989934c0153fb1e6b1267f412f21"
+      "url": "releases/2.0.5.9/ui/index.html",
+      "size": 1300178,
+      "sha256": "72ba80a6ec1ed7faf50559ce81532f8fd51fc56241b44a8803506438eeb805c1"
     },
     {
       "path": "code/app-main.js",
-      "url": "releases/2.0.5.8/code/app-main.js",
-      "size": 55520,
-      "sha256": "37cefbf732231254446c5884d24e5b980e9827192fd4c959bdf9cf992cab4926"
+      "url": "releases/2.0.5.9/code/app-main.js",
+      "size": 56514,
+      "sha256": "24d1fa86bc429cf2dab204535e831c950ec6f4f21dbb33203381d31756d2858b"
     },
     {
       "path": "code/preload.js",
-      "url": "releases/2.0.5.8/code/preload.js",
-      "size": 1725,
-      "sha256": "92e1a7d792f6b4794065caf26f3e2b7d9e3c46ec1b287bdadfdd4a6c8bb4d6eb"
+      "url": "releases/2.0.5.9/code/preload.js",
+      "size": 1779,
+      "sha256": "58c0a5344dbc72b5998ff017a6de9199ddd145cdd6f9a311e3ff0257e56df6aa"
     }
   ]
 }
