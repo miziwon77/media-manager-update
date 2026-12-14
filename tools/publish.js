@@ -17,5 +17,9 @@ const OUT = +ver.split('.')[0] >= 2 ? 'latest-v2.json' : 'latest.json';
 // 원격 기능 스위치: 기존 latest.json의 flags를 그대로 이어받음 (없으면 모두 켜짐). 문제가 생긴 기능은 false로 바꿔 커밋하면 업데이트 없이 꺼짐
 let flags = { quickShare: true, hideTaskbar: true, rotateSave: true };
 for (const src of [OUT, 'latest.json']) { try { const old = JSON.parse(fs.readFileSync(path.join(root, src), 'utf8')); if (old.flags) { flags = { ...flags, ...old.flags }; break; } } catch {} }
-fs.writeFileSync(path.join(root, OUT), JSON.stringify({ version: ver, date, notes, flags, files }, null, 2) + '\n');
+// 2.0.6.2 지난 버전들의 바뀐 점 기록(history): 오랜만에 켜서 여러 버전을 건너뛴 사람에게 업데이트 후 '바뀐 점'을 모아 보여 줌 (최근 40개)
+let history = [];
+try { const old = JSON.parse(fs.readFileSync(path.join(root, OUT), 'utf8')); if (Array.isArray(old.history)) history = old.history; else if (old.version && Array.isArray(old.notes)) history = [{ version: old.version, date: old.date, notes: old.notes }]; } catch {}
+history = [{ version: ver, date, notes }, ...history.filter((h) => h && h.version !== ver)].slice(0, 40);
+fs.writeFileSync(path.join(root, OUT), JSON.stringify({ version: ver, date, notes, flags, files, history }, null, 2) + '\n');
 console.log(OUT + ' →', ver, files.map((x) => x.path).join(', '));
