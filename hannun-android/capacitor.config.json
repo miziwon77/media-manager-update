@@ -1,0 +1,8 @@
+{
+  "appId": "com.teamhannun.hannun",
+  "appName": "HANNUN 2.0",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#09090a"
+  }
+}
