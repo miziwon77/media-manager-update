@@ -1,12 +1,9 @@
 {
-  "version": "2.0.6.3",
-  "date": "2026-12-14",
+  "version": "2.0.8.2",
+  "date": "2026-12-19",
   "notes": [
-    "스크롤바를 빠르게 끌어도 작은 미리보기로 사진이 보이게 함 (한 번 연 폴더부터)",
-    "스크롤할 때 화면이 까맣게 비는 현상 줄임",
-    "업데이트 후 그동안 바뀐 점을 버전별로 모아 보여 줌",
-    "노트북 터치패드 핀치(또는 Ctrl+휠)로 썸네일 크기 조절 · 사진 확대·축소",
-    "추가한 폴더의 이름을 바꿔도 새 이름으로 자동 연결"
+    "프로그램을 켤 때 폴더를 선택하지 않은 상태로 시작해 더 빨리 켜집니다",
+    "폴더 추가 창을 윈도우 탐색기처럼 바꿨습니다 (바탕 화면·사진·OneDrive 바로 가기, 디스크 사용량 표시, 한 번 클릭은 선택·더블클릭은 열기)"
   ],
   "flags": {
     "quickShare": true,
@@ -18,24 +15,32 @@
   "files": [
     {
       "path": "ui/index.html",
-      "url": "releases/2.0.6.3/ui/index.html",
-      "size": 1305505,
-      "sha256": "0c72a1c7a1166e05b54f5e62436b0490cbdfe6774a6efeeb1efb92cfaa124d15"
+      "url": "releases/2.0.8.2/ui/index.html",
+      "size": 1316987,
+      "sha256": "65f72ad72ac59e13164fd9bf89b4ec437b4a84876017beeae898c982553ecd35"
     },
     {
       "path": "code/app-main.js",
-      "url": "releases/2.0.6.3/code/app-main.js",
-      "size": 59729,
-      "sha256": "a68faf13fffcaba1bd3dbb9bc242fe36e5b9701176fbdac1d54d3b4477b366c1"
+      "url": "releases/2.0.8.2/code/app-main.js",
+      "size": 63331,
+      "sha256": "73eaf77b5e54c4e123fb31060963d3e6d364c7221e7d4a6b94f903ef62f7a38e"
     },
     {
       "path": "code/preload.js",
-      "url": "releases/2.0.6.3/code/preload.js",
-      "size": 1895,
-      "sha256": "e30933a54e97a0554e591d8cc6e5c882e48937bcd5ce000929baf381e2486fec"
+      "url": "releases/2.0.8.2/code/preload.js",
+      "size": 1924,
+      "sha256": "0b355abffb7d9a7a63cd233c85db6c4ab94162f3093b17d7bf726ac34bb546a0"
     }
   ],
   "history": [
+    {
+      "version": "2.0.8.2",
+      "date": "2026-12-19",
+      "notes": [
+        "프로그램을 켤 때 폴더를 선택하지 않은 상태로 시작해 더 빨리 켜집니다",
+        "폴더 추가 창을 윈도우 탐색기처럼 바꿨습니다 (바탕 화면·사진·OneDrive 바로 가기, 디스크 사용량 표시, 한 번 클릭은 선택·더블클릭은 열기)"
+      ]
+    },
     {
       "version": "2.0.6.3",
       "date": "2026-12-14",
